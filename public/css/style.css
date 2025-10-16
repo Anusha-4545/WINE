@@ -1,0 +1,96 @@
+:root {
+	/* Brand color palette - dark theme with wine-inspired colors */
+	--brand-bg: #4492a8;           /* Deep navy background - main page background */
+	--brand-surface: #c18fb5;      /* Dark blue-gray for cards, navbar, tables */
+	--brand-accent: #3a506b;       /* Medium blue-gray for accents */
+	--brand-primary: #e63946;      /* Wine red for primary buttons and highlights */
+	--brand-secondary: #f1faee;    /* Off-white text color for readability */
+}
+
+@keyframes gradientShift {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+body {
+	padding-bottom: 40px;
+	/* Animated gradient background - shifts between wine colors */
+	background: linear-gradient(120deg, #0b132b, #3a506b, #1c2541, #5c2a9d);
+	background-size: 300% 300%;
+	animation: gradientShift 18s ease infinite;
+	color: var(--brand-secondary); /* Off-white text for contrast */
+}
+
+.navbar, .card, .table, .list-group-item { 
+	background-color: rgba(54, 118, 160, 0.9) !important; /* Semi-transparent dark blue for cards/nav */
+	color: var(--brand-secondary); 
+}
+
+.card .card-title, .card .card-text { 
+	color: var(--brand-secondary); /* Off-white text on cards */
+}
+
+/* Button color scheme */
+.btn-primary { 
+	background-color: var(--brand-primary); /* Wine red for primary actions */
+	border-color: var(--brand-primary); 
+}
+.btn-primary:hover { 
+	filter: brightness(0.9); /* Darker on hover */
+}
+.btn-success { 
+	background-color: #06d6a0; /* Green for success actions (checkout) */
+	border-color: #06d6a0; 
+}
+.btn-danger { 
+	background-color: #ef476f; /* Red for danger actions (remove) */
+	border-color: #ef476f; 
+}
+
+/* Wine card styling */
+.card-img-top { 
+	height: 180px; 
+	object-fit: cover; 
+	background: #4da7d0; /* Dark background for missing images */
+}
+
+/* Form styling - dark theme */
+.form-control, .form-select { 
+	background-color: #3f4f6a; /* Very dark blue for form inputs */
+	color: var(--brand-secondary); 
+	border-color: #2b3a55; /* Medium blue border */
+}
+.form-control::placeholder { 
+	color: #a8b3cf; /* Light gray for placeholder text */
+}
+.form-label { 
+	color: var(--brand-secondary); /* Off-white labels */
+}
+.nav-link { 
+	color: var(--brand-secondary) !important; /* Off-white navigation links */
+}
+
+/* Quantity selector styling - like the image with yellow border */
+.quantity-selector {
+	display: inline-flex;
+	align-items: center;
+	background: rgb(46, 175, 50);
+	border: 3px solid #ffc107; /* Yellow border like in the image */
+	border-radius: 25px;
+	padding: 5px 10px;
+	gap: 10px;
+}
+.quantity-selector button {
+	background: none;
+	border: none;
+	font-size: 18px;
+	cursor: pointer;
+	padding: 5px;
+}
+.quantity-selector .quantity {
+	font-weight: bold;
+	font-size: 16px;
+	min-width: 20px;
+	text-align: center;
+}

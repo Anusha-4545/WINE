@@ -1,0 +1,21 @@
+extends layout
+
+block content
+	.h1.mb-3 Welcome to the Wine Store
+	.row(ng-controller="WineListController as vm")
+		div(ng-init="vm.load()")
+		.row
+			.col-md-3.mb-3(ng-repeat="w in vm.wines")
+				.card.h-100
+					img.card-img-top(ng-src="{{w.image}}", alt="{{w.name}}", onerror="this.onerror=null; this.src='/images/placeholder.svg'")
+					.card-body
+						h5.card-title {{w.name}}
+						p.card-text {{w.brand}} - ₹{{w.price}}
+					.card-footer.bg-white
+						div(ng-if="!vm.cartItems[w._id]")
+							button.btn.btn-sm.btn-primary(ng-click="vm.addToCart(w._id)") Add to cart
+						div.quantity-selector(ng-if="vm.cartItems[w._id]")
+							button(ng-click="vm.decreaseQuantity(w._id)") 🗑️
+							span.quantity {{vm.cartItems[w._id]}}
+							button(ng-click="vm.increaseQuantity(w._id)") +
+

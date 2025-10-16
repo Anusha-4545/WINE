@@ -1,0 +1,11 @@
+extends layout
+
+block content
+	.h2.mb-3 Checkout
+	div(ng-controller="CartController as vm", ng-init="vm.load()")
+		p Review your order and confirm purchase.
+		ul
+			li(ng-repeat="i in vm.items") {{i.quantity}} x {{i.wine.name}} - ₹{{i.wine.price * i.quantity}}
+		.h4 Total: ₹{{vm.total()}}
+		button.btn.btn-primary(ng-click="vm.checkout()") Pay & Place Order
+

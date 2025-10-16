@@ -1,0 +1,26 @@
+extends layout
+
+block content
+	.h2.mb-3 Your Cart
+	div(ng-controller="CartController as vm", ng-init="vm.load()")
+		.table-responsive
+			table.table
+				thead
+					tr
+						th Wine
+						th Qty
+						th Price
+						th Subtotal
+						th
+				tbody
+					tr(ng-repeat="i in vm.items")
+						td {{i.wine.name}}
+						td {{i.quantity}}
+						td ₹{{i.wine.price}}
+						td ₹{{i.wine.price * i.quantity}}
+						td
+							button.btn.btn-sm.btn-danger(ng-click="vm.remove(i.wine._id)") Remove
+		.h4.text-end Total: ₹{{vm.total()}}
+		div.text-end
+			a.btn.btn-success(href="/checkout") Proceed to Checkout
+

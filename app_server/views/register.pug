@@ -1,0 +1,40 @@
+extends layout
+
+block content
+	.h2.mb-3 Register
+	form#registerForm
+		.div.mb-3
+			label.form-label(for="name") Name
+			input.form-control(type="text", id="name", required)
+		.div.mb-3
+			label.form-label(for="email") Email
+			input.form-control(type="email", id="email", required)
+		.div.mb-3
+			label.form-label(for="phone") Phone
+			input.form-control(type="text", id="phone", required)
+		.div.mb-3
+			label.form-label(for="password") Password
+			input.form-control(type="password", id="password", required)
+		button.btn.btn-primary(type="submit") Create account
+		.div.text-danger#registerError(style="display:none;")
+		script.
+			(function(){
+				document.getElementById('registerForm').addEventListener('submit', async function(e){
+					e.preventDefault();
+					const name = document.getElementById('name').value;
+					const email = document.getElementById('email').value;
+					const phone = document.getElementById('phone').value;
+					const password = document.getElementById('password').value;
+					const res = await fetch('/api/auth/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, phone, password })});
+					if (!res.ok){
+						const t = await res.text();
+						document.getElementById('registerError').style.display='block';
+						document.getElementById('registerError').innerText = 'Registration failed: ' + t;
+						return;
+					}
+					const data = await res.json();
+					localStorage.setItem('jwt', data.token);
+					window.location.assign('/');
+				});
+			})();
+

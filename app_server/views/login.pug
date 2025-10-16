@@ -1,0 +1,32 @@
+extends layout
+
+block content
+	.h2.mb-3 Login
+	form#loginForm
+		.div.mb-3
+			label.form-label(for="email") Email
+			input.form-control(type="email", id="email", required)
+		.div.mb-3
+			label.form-label(for="password") Password
+			input.form-control(type="password", id="password", required)
+		button.btn.btn-primary(type="submit") Login
+		.div.text-danger#loginError(style="display:none;")
+		script.
+			(function(){
+				document.getElementById('loginForm').addEventListener('submit', async function(e){
+					e.preventDefault();
+					const email = document.getElementById('email').value;
+					const password = document.getElementById('password').value;
+					const res = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, password })});
+					if (!res.ok){
+						const t = await res.text();
+						document.getElementById('loginError').style.display='block';
+						document.getElementById('loginError').innerText = 'Login failed: ' + t;
+						return;
+					}
+					const data = await res.json();
+					localStorage.setItem('jwt', data.token);
+					window.location.assign('/');
+				});
+			})();
+

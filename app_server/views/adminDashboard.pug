@@ -1,0 +1,17 @@
+extends layout
+
+block content
+	.h2.mb-3 Admin Dashboard
+	p Manage wines and orders.
+	div#adminWines
+		script.
+			(async function(){
+				try{
+					var t = localStorage.getItem('jwt');
+					var res = await fetch('/api/admin/wines', { headers: t? { Authorization: 'Bearer '+t } : {} });
+					if(!res.ok){ document.getElementById('adminWines').innerText='Not authorized'; return; }
+					var wines = await res.json();
+					document.getElementById('adminWines').innerText='Total wines: '+wines.length;
+				}catch(e){ document.getElementById('adminWines').innerText='Error loading admin data'; }
+			})();
+
